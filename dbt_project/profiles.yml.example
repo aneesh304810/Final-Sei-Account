@@ -1,0 +1,81 @@
+# profiles.yml.example
+# ─────────────────────────────────────────────────────────────────────────────
+# Copy this file to dbt_project/profiles.yml and fill in credentials.
+# DO NOT commit the real profiles.yml — it is already in .gitignore.
+#
+# For the demo:
+#   1. cp profiles.yml.example profiles.yml
+#   2. The 'dev' target uses DuckDB — works immediately, no credentials needed
+#   3. Switch target to 'oracle', 'pbdw', or 'imdw' when pointing at real DBs
+#
+# Target guide:
+#   dev       → DuckDB local file  (demo / CI)
+#   oracle    → BBH Oracle shared  (bronze / silver / gold)
+#   snowflake → SEI Snowflake      (gold BBH custom views)
+#   pbdw      → PBDW database      (publish/pbdw models only)
+#   imdw      → IMDW database      (publish/imdw models only)
+# ─────────────────────────────────────────────────────────────────────────────
+
+sei_bbh:
+
+  target: dev   # ← change to oracle / pbdw / imdw for production
+
+  outputs:
+
+    # ── DEV — DuckDB (zero setup, works immediately) ──────────────────────────
+    dev:
+      type: duckdb
+      path: /opt/airflow/dbt_project/dev.duckdb
+      threads: 2
+      # All schemas land in the same DuckDB file as separate schemas.
+      # Run:  cd dbt_project && dbt seed && dbt run
+
+    # ── BBH Oracle shared layer (bronze / silver / gold) ──────────────────────
+    oracle:
+      type: oracle
+      host:     "{{ env_var('ORACLE_HOST') }}"
+      port:     1521
+      user:     "{{ env_var('ORACLE_USER') }}"
+      password: "{{ env_var('ORACLE_PASSWORD') }}"
+      service:  "{{ env_var('ORACLE_SERVICE') }}"
+      database: "{{ env_var('ORACLE_DATABASE') }}"
+      schema:   "{{ env_var('ORACLE_SCHEMA', 'BBH_SWP_DEV') }}"
+      threads:  4
+
+    # ── SEI Snowflake (BBH custom views in SEI-hosted instance) ───────────────
+    snowflake:
+      type:      snowflake
+      account:   "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user:      "{{ env_var('SNOWFLAKE_USER') }}"
+      password:  "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role:      "{{ env_var('SNOWFLAKE_ROLE', 'BBH_TRANSFORMER_ROLE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'BBH_WH') }}"
+      database:  "{{ env_var('SNOWFLAKE_DATABASE') }}"
+      schema:    "{{ env_var('SNOWFLAKE_SCHEMA', 'BBH_CUSTOM_VIEWS') }}"
+      threads:   4
+
+    # ── PBDW — Portfolio & Business Data Warehouse ────────────────────────────
+    # Run:  dbt run --select publish.pbdw.* --target pbdw
+    pbdw:
+      type:     "{{ env_var('PBDW_DB_TYPE', 'oracle') }}"
+      host:     "{{ env_var('PBDW_HOST') }}"
+      port:     "{{ env_var('PBDW_PORT', '1521') | int }}"
+      user:     "{{ env_var('PBDW_USER') }}"
+      password: "{{ env_var('PBDW_PASSWORD') }}"
+      service:  "{{ env_var('PBDW_SERVICE', '') }}"
+      database: "{{ env_var('PBDW_DATABASE', '') }}"
+      schema:   "{{ env_var('PBDW_SCHEMA', 'BBH_PBDW') }}"
+      threads:  4
+
+    # ── IMDW — Instrument & Market Data Warehouse ─────────────────────────────
+    # Run:  dbt run --select publish.imdw.* --target imdw
+    imdw:
+      type:     "{{ env_var('IMDW_DB_TYPE', 'oracle') }}"
+      host:     "{{ env_var('IMDW_HOST') }}"
+      port:     "{{ env_var('IMDW_PORT', '1521') | int }}"
+      user:     "{{ env_var('IMDW_USER') }}"
+      password: "{{ env_var('IMDW_PASSWORD') }}"
+      service:  "{{ env_var('IMDW_SERVICE', '') }}"
+      database: "{{ env_var('IMDW_DATABASE', '') }}"
+      schema:   "{{ env_var('IMDW_SCHEMA', 'BBH_IMDW') }}"
+      threads:  4

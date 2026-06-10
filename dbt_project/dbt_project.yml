@@ -1,0 +1,104 @@
+name: 'sei_bbh_transform'
+version: '1.0.0'
+config-version: 2
+
+profile: 'sei_bbh'
+
+model-paths:  ["models"]
+seed-paths:   ["seeds"]
+test-paths:   ["tests"]
+macro-paths:  ["macros"]
+
+# ── Model materializations ─────────────────────────────────────────────────────
+models:
+  sei_bbh_transform:
+
+    staging:
+      +materialized: view
+      +schema: sei_staging
+      +tags: ["staging"]
+
+    bronze:
+      +materialized: incremental
+      +schema: bronze
+      +tags: ["bronze"]
+
+    silver:
+      +materialized: incremental
+      +schema: silver
+      +tags: ["silver"]
+
+    gold:
+      +materialized: table
+      +schema: gold
+      +tags: ["gold"]
+
+    publish:
+      pbdw:
+        +materialized: table
+        +schema: BBH_PBDW
+        +tags: ["publish", "pbdw"]
+      imdw:
+        +materialized: table
+        +schema: BBH_IMDW
+        +tags: ["publish", "imdw"]
+        imdw_transaction_detail:
+          +materialized: incremental
+        imdw_nav_timeseries:
+          +materialized: incremental
+
+# ── Seeds ──────────────────────────────────────────────────────────────────────
+# Oracle note: boolean columns stored as NUMBER(1): 1=TRUE 0=FALSE
+seeds:
+  sei_bbh_transform:
+    +quote_columns: false
+    reference:
+      +schema: reference
+      +tags: ["seed", "reference"]
+      seed_accounts:
+        +column_types:
+          aum_usd: float
+      seed_security_master:
+        +column_types:
+          is_active: "NUMBER(1)"         # Oracle: no BOOLEAN type
+      seed_transaction_type_map:
+        +column_types:
+          requires_price: "NUMBER(1)"
+          affects_cash: "NUMBER(1)"
+          affects_position: "NUMBER(1)"
+      seed_error_catalog:
+        +column_types:
+          auto_fixable: "NUMBER(1)"
+          notify_nydfs: "NUMBER(1)"
+          sla_minutes: integer
+      seed_nav_history:
+        +column_types:
+          nav_usd: float
+          shares_outstanding: float
+          nav_per_share: float
+          portfolio_return_pct: float
+          ytd_return_pct: float
+          benchmark_return_pct: float
+          inception_return_pct: float
+          cash_balance_usd: float
+          accrued_income_usd: float
+          is_official: "NUMBER(1)"       # Oracle: 1=TRUE 0=FALSE
+    staging:
+      +schema: staging
+      +tags: ["seed", "staging"]
+      seed_stg_transactions:
+        +column_types:
+          units: float
+          price: float
+          amount: float
+      seed_corrections_manifest:
+        +column_types:
+          amount_delta_pct: float
+          is_material: "NUMBER(1)"       # Oracle: 1=TRUE 0=FALSE
+      seed_late_adds:
+        +column_types:
+          units: float
+          price: float
+          amount_usd: float
+          days_late: integer
+          partition_exists: "NUMBER(1)"  # Oracle: 1=TRUE 0=FALSE

@@ -1,0 +1,4 @@
+tx_id,account_id,tx_date,tx_type,security,units,price,amount_usd,status,error_code,record_type,amendment_reason,authorized_by,feed_version
+TX10003,ACC001,2025-05-07,DIV,JNJ,0,0.00,1250.00,PENDING,,NORMAL,,,1.0
+TX50002,ACC005,2025-05-07,BUY,IEF,300,92.80,27840.00,SETTLED,,NORMAL,,,1.0
+TX50003,ACC005,2025-05-07,INT,T912810RW9,0,0.00,4250.00,SETTLED,,NORMAL,,,1.0

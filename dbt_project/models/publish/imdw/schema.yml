@@ -1,0 +1,63 @@
+version: 2
+
+models:
+
+  - name: imdw_instrument_holdings
+    description: >
+      Instrument-centric holdings view for IMDW.
+      Aggregates positions across all accounts per instrument.
+      Consumers: Risk systems, IBOR, instrument analytics.
+    config:
+      tags: [publish, imdw]
+    columns:
+      - name: ticker
+        description: Primary security identifier
+        tests: [not_null, unique]
+      - name: holding_date
+        tests: [not_null]
+      - name: total_units
+        description: Net units held across all BBH accounts
+        tests: [not_null]
+      - name: market_value_usd
+        description: total_units * last_price
+      - name: num_accounts_holding
+        description: How many accounts hold this instrument
+
+  - name: imdw_transaction_detail
+    description: >
+      Full transaction grain enriched with security master.
+      Incremental — appends new settled transactions daily.
+      Consumers: Trade analytics, compliance, reconciliation.
+    columns:
+      - name: tx_id
+        tests: [not_null, unique]
+      - name: tx_date
+        tests: [not_null]
+      - name: canonical_tx_type
+        tests:
+          - accepted_values:
+              values: [PURCHASE, REDEMPTION, DIVIDEND, INTEREST,
+                       MANAGEMENT_FEE, CAPITAL_GAIN, RETURN_OF_CAPITAL,
+                       CORPORATE_ACTION, TRANSFER_IN, TRANSFER_OUT,
+                       COLLATERAL, ACCRUAL]
+      - name: position_effect
+        tests:
+          - accepted_values:
+              values: [LONG_OPEN, LONG_CLOSE, INCOME, OTHER]
+
+  - name: imdw_nav_timeseries
+    description: >
+      NAV history by account by date for quantitative systems.
+      Includes day-over-day return, active return vs benchmark,
+      and cash weight. Incremental by nav_date.
+    columns:
+      - name: account_id
+        tests: [not_null]
+      - name: nav_date
+        tests: [not_null]
+      - name: nav_usd
+        tests: [not_null]
+      - name: nav_daily_return_pct
+        description: Day-over-day NAV return. Null on first observation.
+      - name: active_return_pct
+        description: portfolio_return_pct minus benchmark_return_pct

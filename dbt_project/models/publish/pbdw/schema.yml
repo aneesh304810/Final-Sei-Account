@@ -1,0 +1,64 @@
+version: 2
+
+models:
+
+  - name: pbdw_portfolio_positions
+    description: >
+      Wide flat portfolio positions table for PBDW.
+      One row per account + security with all KPIs denormalized.
+      Consumers: Tableau dashboards, PowerBI, client reporting.
+    config:
+      tags: [publish, pbdw]
+    columns:
+      - name: account_id
+        description: BBH account identifier
+        tests: [not_null]
+      - name: ticker
+        description: Security ticker symbol
+        tests: [not_null]
+      - name: position_date
+        description: Date of position snapshot
+        tests: [not_null]
+      - name: net_units
+        description: Net long units held (purchases minus redemptions)
+        tests: [not_null]
+      - name: market_value_usd
+        description: Net units * last price in USD
+      - name: weight_pct
+        description: Position weight as % of account NAV
+      - name: pbdw_loaded_at
+        description: Timestamp when this record was written to PBDW
+
+  - name: pbdw_accounting_journal
+    description: >
+      Double-entry accounting journal for PBDW.
+      Each transaction produces one debit line and one credit line.
+      tx_balance_check should always = 0 (balanced journal).
+    columns:
+      - name: journal_entry_id
+        description: tx_id + line number (e.g. TX10001-01)
+        tests: [not_null, unique]
+      - name: entry_type
+        description: DEBIT or CREDIT
+        tests:
+          - not_null
+          - accepted_values:
+              values: [DEBIT, CREDIT]
+      - name: journal_amount
+        tests: [not_null]
+      - name: tx_balance_check
+        description: Sum of debit - credit per tx_id. Must equal 0.
+
+  - name: pbdw_account_summary
+    description: >
+      One row per account — all KPIs for executive dashboard and
+      client statement generation. Snapshot as of dbt run date.
+    columns:
+      - name: account_id
+        tests: [not_null, unique]
+      - name: snapshot_date
+        tests: [not_null]
+      - name: current_nav
+        description: Latest NAV in USD. Null for suspended accounts.
+      - name: excluded_from_gold
+        description: TRUE if account was excluded from gold processing

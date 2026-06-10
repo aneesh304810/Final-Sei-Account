@@ -1,0 +1,4 @@
+tx_id,account_id,tx_date,tx_type,security,units,price,amount_usd,status,error_code,record_type,amendment_reason,authorized_by,feed_version
+TX10001,ACC001,2025-05-01,BUY,AAPL,500,178.25,89125.00,SETTLED,,NORMAL,,,1.0
+TX30001,ACC003,2025-05-01,BUY,SPY,200,520.00,104000.00,BLOCKED,ACCOUNT_SUSPENDED,NORMAL,,,1.0
+TX50001,ACC005,2025-05-01,BUY,AGG,500,96.20,48100.00,SETTLED,,NORMAL,,,1.0

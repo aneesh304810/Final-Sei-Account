@@ -1,0 +1,14 @@
+sei_type_code,canonical_type,accounting_leg,gl_category,gl_account_code,description,requires_price,affects_cash,affects_position
+BUY,PURCHASE,DEBIT,CASH,1010,Purchase of security,1,1,1
+SELL,REDEMPTION,CREDIT,CASH,1010,Sale of security,1,1,1
+DIV,DIVIDEND,CREDIT,INCOME,4010,Cash dividend received,0,1,0
+INT,INTEREST,CREDIT,INCOME,4020,Interest income received,0,1,0
+FEE,MANAGEMENT_FEE,DEBIT,EXPENSE,5010,Management fee paid,0,1,0
+MGMT,MANAGEMENT_FEE,DEBIT,EXPENSE,5010,Management fee (alternate code),0,1,0
+CAP,CAPITAL_GAIN,CREDIT,INCOME,4030,Realized capital gain distribution,0,1,0
+RTN,RETURN_OF_CAPITAL,DEBIT,BALANCE_SHEET,1020,Return of capital,0,1,1
+CORP,CORPORATE_ACTION,DEBIT,BALANCE_SHEET,1030,Corporate action adjustment,0,0,1
+XFER,TRANSFER_IN,CREDIT,BALANCE_SHEET,1040,Asset transfer in,0,0,1
+XOUT,TRANSFER_OUT,DEBIT,BALANCE_SHEET,1040,Asset transfer out,0,0,1
+COLL,COLLATERAL,DEBIT,BALANCE_SHEET,1050,Collateral posted,0,0,0
+ACRL,ACCRUAL,CREDIT,INCOME,4040,Income accrual,0,0,0

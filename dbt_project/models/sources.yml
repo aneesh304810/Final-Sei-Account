@@ -1,0 +1,188 @@
+version: 2
+
+# ── Raw API staging sources ────────────────────────────────────────────────────
+sources:
+  - name: sei_raw
+    description: "Raw data staged from SEI SWP API responses and file feeds"
+    schema: sei_staging
+    freshness:
+      warn_after: {count: 1, period: day}
+      error_after: {count: 2, period: day}
+    loaded_at_field: _loaded_at
+
+    tables:
+      - name: stg_sei_transactions
+        description: "Raw transaction records from SEI daily feed — all statuses, no filtering"
+        columns:
+          - name: tx_id
+            description: "Unique transaction identifier from SEI"
+            tests: [not_null, unique]
+          - name: account_id
+            description: "Account reference — must exist in seed_accounts"
+            tests:
+              - not_null
+              - relationships:
+                  to: ref('seed_accounts')
+                  field: account_id
+          - name: date
+            tests: [not_null]
+          - name: type
+            tests:
+              - not_null
+              - accepted_values:
+                  values: [BUY, SELL, DIV, INT, FEE, MGMT, CAP, RTN, CORP, XFER, XOUT, COLL, ACRL]
+          - name: status
+            tests:
+              - accepted_values:
+                  values: [SETTLED, PENDING, FAILED, BLOCKED, CANCELLED]
+          - name: amount
+            tests: [not_null]
+          - name: record_type
+            tests:
+              - accepted_values:
+                  values: [NORMAL, LATE_ADD, AMENDED_BY_CLIENT]
+
+      - name: stg_sei_nav
+        description: "Net Asset Value records from SEI — one row per account per date"
+        columns:
+          - name: account_id
+            tests: [not_null]
+          - name: nav_date
+            tests: [not_null]
+          - name: nav
+            description: "NAV in USD — null for suspended accounts"
+
+      - name: stg_sei_accounts
+        description: "Account master from SEI API"
+        columns:
+          - name: account_id
+            tests: [not_null, unique]
+          - name: status
+            tests:
+              - accepted_values:
+                  values: [ACTIVE, SUSPENDED, CLOSED, PENDING]
+
+      - name: stg_sei_corrections
+        description: "Corrective feed records — AMENDED_BY_CLIENT rows requiring SCD2"
+        columns:
+          - name: tx_id
+            tests: [not_null]
+          - name: record_type
+            tests:
+              - accepted_values:
+                  values: [AMENDED_BY_CLIENT]
+          - name: authorized_by
+            tests: [not_null]
+
+# ── Seeds (CSV reference data) ─────────────────────────────────────────────────
+seeds:
+  - name: seed_accounts
+    description: "BBH account master — source of truth for account dimension"
+    config:
+      schema: reference
+      tags: [seed, reference, accounts]
+    columns:
+      - name: account_id
+        tests: [not_null, unique]
+      - name: currency
+        tests:
+          - accepted_values:
+              values: [USD, EUR, GBP, CHF, JPY]
+      - name: status
+        tests:
+          - accepted_values:
+              values: [ACTIVE, SUSPENDED, CLOSED, PENDING]
+
+  - name: seed_security_master
+    description: "Security master with CUSIP, ISIN, SEDOL and sector classifications"
+    config:
+      schema: reference
+      tags: [seed, reference, securities]
+    columns:
+      - name: ticker
+        tests: [not_null, unique]
+      - name: asset_class
+        tests:
+          - accepted_values:
+              values: [EQ, ETF, BOND, CASH, DERIV, REIT, CMDTY]
+
+  - name: seed_transaction_type_map
+    description: "SEI transaction type code → BBH canonical type + GL account mapping"
+    config:
+      schema: reference
+      tags: [seed, reference, mapping]
+    columns:
+      - name: sei_type_code
+        tests: [not_null, unique]
+      - name: accounting_leg
+        tests:
+          - accepted_values:
+              values: [DEBIT, CREDIT]
+      - name: gl_category
+        tests:
+          - accepted_values:
+              values: [CASH, INCOME, EXPENSE, BALANCE_SHEET]
+
+  - name: seed_error_catalog
+    description: "All known SEI error codes with severity, auto-fix flag and escalation routing"
+    config:
+      schema: reference
+      tags: [seed, reference, errors]
+    columns:
+      - name: error_code
+        tests: [not_null, unique]
+      - name: severity
+        tests:
+          - accepted_values:
+              values: [TRANSIENT, WARN, ERROR, CRITICAL]
+      - name: auto_fixable
+        tests: [not_null]
+
+  - name: seed_nav_history
+    description: "Historical NAV for all accounts — used to seed the silver NAV layer"
+    config:
+      schema: reference
+      tags: [seed, reference, nav]
+    columns:
+      - name: account_id
+        tests: [not_null]
+      - name: nav_date
+        tests: [not_null]
+
+  - name: seed_stg_transactions
+    description: "Initial transaction staging data — loaded before API pipeline runs"
+    config:
+      schema: staging
+      tags: [seed, staging, transactions]
+    columns:
+      - name: tx_id
+        tests: [not_null, unique]
+
+  - name: seed_corrections_manifest
+    description: "Correction records for SCD2 demo — what was wrong and what the fix is"
+    config:
+      schema: staging
+      tags: [seed, staging, corrections]
+    columns:
+      - name: correction_id
+        tests: [not_null, unique]
+      - name: tx_id
+        tests: [not_null]
+
+  - name: seed_late_adds
+    description: "Late-add records for backfill demo — omitted from original feeds"
+    config:
+      schema: staging
+      tags: [seed, staging, backfill]
+    columns:
+      - name: tx_id
+        tests: [not_null, unique]
+
+  - name: seed_audit_trail
+    description: "Immutable audit trail seed — pre-loaded for demo correctness display"
+    config:
+      schema: staging
+      tags: [seed, staging, audit]
+    columns:
+      - name: audit_id
+        tests: [not_null, unique]

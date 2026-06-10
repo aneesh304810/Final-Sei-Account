@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEI Accounting Transformation — BBH Capital Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal-deep:   #1F4E5C;
+    --teal-mid:    #2A6B7C;
+    --teal-bright: #3A8FA3;
+    --teal-light:  #6BBDD0;
+    --teal-pale:   #C8E9F0;
+    --teal-frost:  #EAF6F9;
+    --white:       #FFFFFF;
+    --offwhite:    #F7FBFC;
+    --slate:       #4A6572;
+    --slate-light: #8AAAB5;
+    --gold:        #C9A84C;
+    --gold-light:  #F0D98C;
+    --success:     #2E8B6E;
+    --warn:        #D4872A;
+    --danger:      #C0392B;
+    --text-dark:   #1A2F38;
+    --text-mid:    #3D5A66;
+    --text-light:  #7A9AA8;
+    --shadow-sm:   0 2px 12px rgba(31,78,92,0.08);
+    --shadow-md:   0 8px 32px rgba(31,78,92,0.12);
+    --shadow-lg:   0 20px 60px rgba(31,78,92,0.16);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--white);
+    border-bottom: 1px solid var(--teal-pale);
+    padding: 0 48px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: var(--teal-deep);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--teal-deep);
+    letter-spacing: -0.3px;
+  }
+  .logo-sub {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+  .header-badge {
+    background: var(--teal-frost);
+    border: 1px solid var(--teal-pale);
+    color: var(--teal-mid);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal-mid) 50%, var(--teal-bright) 100%);
+    color: white;
+    padding: 72px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 20%;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    max-width: 680px;
+    margin-bottom: 20px;
+  }
+  .hero-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    max-width: 560px;
+    line-height: 1.65;
+    margin-bottom: 40px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .stat {
+    text-align: left;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: white;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+    letter-spacing: 0.3px;
+  }
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.15);
+    align-self: stretch;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    background: var(--white);
+    border-bottom: 1px solid var(--teal-pale);
+    padding: 0 48px;
+    display: flex;
+    gap: 0;
+    position: sticky;
+    top: 72px;
+    z-index: 90;
+    box-shadow: var(--shadow-sm);
+  }
+  .tab {
+    padding: 18px 28px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-light);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.25s;
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+    user-select: none;
+  }
+  .tab:hover { color: var(--teal-mid); }
+  .tab.active {
+    color: var(--teal-deep);
+    border-bottom-color: var(--teal-deep);
+    font-weight: 600;
+  }
+  .tab-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--teal-frost);
+    color: var(--teal-mid);
+    font-size: 10px;
+    font-weight: 700;
+    margin-right: 8px;
+  }
+  .tab.active .tab-num {
+    background: var(--teal-deep);
+    color: white;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main { padding: 48px; }
+
+  .scenario-panel {
+    display: none;
+    animation: fadeSlideIn 0.4s ease;
+  }
+  .scenario-panel.active { display: block; }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    margin-bottom: 36px;
+  }
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal-bright);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+  .section-desc {
+    font-size: 15px;
+    color: var(--text-mid);
+    font-weight: 300;
+    line-height: 1.65;
+    max-width: 680px;
+  }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow-container {
+    background: var(--white);
+    border: 1px solid var(--teal-pale);
+    border-radius: 20px;
+    padding: 48px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .flow-container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal-deep), var(--teal-bright), var(--teal-light));
+  }
+
+  /* ── FLOW NODES ── */
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .flow-row:last-child { margin-bottom: 0; }
+
+  .flow-node {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 1.5px solid var(--teal-pale);
+    background: var(--white);
+    min-width: 160px;
+    position: relative;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .flow-node:hover {
+    border-color: var(--teal-bright);
+    box-shadow: 0 4px 20px rgba(31,78,92,0.12);
+    transform: translateY(-2px);
+  }
+  .flow-node.source {
+    background: var(--teal-frost);
+    border-color: var(--teal-light);
+  }
+  .flow-node.process {
+    background: var(--white);
+    border-color: var(--teal-pale);
+  }
+  .flow-node.decision {
+    background: #FFF9EC;
+    border-color: #F0D98C;
+    clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
+    border-radius: 0;
+    padding: 14px 32px;
+  }
+  .flow-node.success {
+    background: #EDFAF4;
+    border-color: #8ED5B8;
+  }
+  .flow-node.error {
+    background: #FEF0EF;
+    border-color: #F5B8B4;
+  }
+  .flow-node.warn {
+    background: #FFF5E6;
+    border-color: #F5D08C;
+  }
+  .flow-node.dbt {
+    background: linear-gradient(135deg, var(--teal-frost), #E8F4F8);
+    border-color: var(--teal-light);
+    border-style: dashed;
+  }
+  .flow-node.alert-node {
+    background: #FEF0EF;
+    border-color: #F5B8B4;
+  }
+
+  .node-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .node-icon.teal   { background: var(--teal-deep); color: white; }
+  .node-icon.gold   { background: var(--gold); color: white; }
+  .node-icon.green  { background: var(--success); color: white; }
+  .node-icon.orange { background: var(--warn); color: white; }
+  .node-icon.red    { background: var(--danger); color: white; }
+  .node-icon.slate  { background: var(--slate); color: white; }
+  .node-icon.light  { background: var(--teal-pale); color: var(--teal-deep); }
+
+  .node-text {}
+  .node-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+  .node-sub {
+    font-size: 10px;
+    color: var(--text-light);
+    margin-top: 2px;
+    font-weight: 400;
+  }
+
+  /* ── ARROWS ── */
+  .arrow {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    position: relative;
+    min-width: 32px;
+    max-width: 60px;
+  }
+  .arrow-line {
+    flex: 1;
+    height: 2px;
+    background: var(--teal-pale);
+    position: relative;
+  }
+  .arrow-line.animated {
+    background: linear-gradient(90deg, var(--teal-pale), var(--teal-bright));
+    overflow: hidden;
+  }
+  .arrow-line.animated::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(58,143,163,0.6), transparent);
+    animation: flowPulse 2s infinite;
+  }
+  @keyframes flowPulse {
+    0%   { left: -100%; }
+    100% { left: 100%; }
+  }
+  .arrow-head {
+    width: 0; height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid var(--teal-pale);
+    flex-shrink: 0;
+  }
+  .arrow-line.animated + .arrow-head {
+    border-left-color: var(--teal-bright);
+  }
+  .arrow-label {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--teal-mid);
+    background: var(--white);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  /* ── VERTICAL CONNECTORS ── */
+  .flow-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .v-arrow {
+    width: 2px;
+    height: 24px;
+    background: var(--teal-pale);
+    margin-left: 36px;
+    position: relative;
+  }
+  .v-arrow.animated {
+    background: var(--teal-bright);
+    animation: vPulse 2s infinite;
+  }
+  @keyframes vPulse {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 1; }
+  }
+
+  /* ── BRANCH LINES ── */
+  .branch-container {
+    display: flex;
+    gap: 24px;
+    margin-top: 0;
+  }
+  .branch-path {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    flex: 1;
+  }
+  .branch-label-pill {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .pill-success { background: #EDFAF4; color: var(--success); }
+  .pill-warn    { background: #FFF5E6; color: var(--warn); }
+  .pill-error   { background: #FEF0EF; color: var(--danger); }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--teal-pale);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .card.teal::before  { background: linear-gradient(90deg, var(--teal-deep), var(--teal-bright)); }
+  .card.gold::before  { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+  .card.green::before { background: linear-gradient(90deg, var(--success), #5BC9A0); }
+  .card.warn::before  { background: linear-gradient(90deg, var(--warn), #F0B96C); }
+  .card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  .card-icon.teal  { background: var(--teal-frost); }
+  .card-icon.gold  { background: #FFF9EC; }
+  .card-icon.green { background: #EDFAF4; }
+  .card-icon.warn  { background: #FFF5E6; }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--teal-bright), var(--teal-pale));
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+    animation: slideRight 0.5s ease both;
+  }
+  .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+  .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+  .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+  .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+  .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+  .timeline-item:nth-child(6) { animation-delay: 0.6s; }
+  @keyframes slideRight {
+    from { opacity: 0; transform: translateX(-20px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -26px;
+    top: 12px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--teal-bright);
+    z-index: 1;
+  }
+  .timeline-dot.success { border-color: var(--success); background: var(--success); }
+  .timeline-dot.warn    { border-color: var(--warn);    background: var(--warn); }
+  .timeline-dot.error   { border-color: var(--danger);  background: var(--danger); }
+  .timeline-time {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--teal-bright);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    font-family: 'DM Mono', monospace;
+  }
+  .timeline-content {
+    background: var(--white);
+    border: 1px solid var(--teal-pale);
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .timeline-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .timeline-body {
+    font-size: 13px;
+    color: var(--text-mid);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  .timeline-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+  .tag-auto   { background: #EDFAF4; color: var(--success); }
+  .tag-alert  { background: #FEF0EF; color: var(--danger); }
+  .tag-skip   { background: #FFF5E6; color: var(--warn); }
+  .tag-retry  { background: var(--teal-frost); color: var(--teal-deep); }
+  .tag-scd2   { background: #F0ECFF; color: #6B4FCC; }
+  .tag-audit  { background: #FFF9EC; color: #8B6914; }
+
+  /* ── SCD2 TABLE ── */
+  .scd2-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 16px;
+  }
+  .scd2-table th {
+    background: var(--teal-deep);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .scd2-table th:first-child { border-radius: 8px 0 0 0; }
+  .scd2-table th:last-child  { border-radius: 0 8px 0 0; }
+  .scd2-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--teal-pale);
+    color: var(--text-mid);
+    font-weight: 300;
+  }
+  .scd2-table tr:hover td { background: var(--teal-frost); }
+  .scd2-table .row-old { background: #FFF5F5; }
+  .scd2-table .row-old td { color: var(--danger); text-decoration: line-through; opacity: 0.7; }
+  .scd2-table .row-new { background: #F0FFF8; }
+  .scd2-table .row-new td { color: var(--success); font-weight: 500; }
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+  .badge-expired { background: #FEF0EF; color: var(--danger); }
+  .badge-active  { background: #EDFAF4; color: var(--success); }
+  .badge-pending { background: #FFF5E6; color: var(--warn); }
+
+  /* ── MEDALLION ── */
+  .medallion-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--teal-pale);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 32px;
+  }
+  .medal-layer {
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .medal-layer.bronze {
+    background: linear-gradient(135deg, #FFF8F0, #FFF3E5);
+    border-right: 1px solid var(--teal-pale);
+  }
+  .medal-layer.silver {
+    background: linear-gradient(135deg, var(--white), var(--teal-frost));
+    border-right: 1px solid var(--teal-pale);
+  }
+  .medal-layer.gold {
+    background: linear-gradient(135deg, #FFFDF0, #FFFAE0);
+  }
+  .medal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .medal-badge.bronze { background: #F5E6D3; color: #8B5E3C; }
+  .medal-badge.silver { background: var(--teal-pale); color: var(--teal-deep); }
+  .medal-badge.gold   { background: #FFF0CC; color: #8B6914; }
+  .medal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+  .medal-models {
+    list-style: none;
+  }
+  .medal-models li {
+    font-size: 12px;
+    color: var(--text-mid);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(31,78,92,0.06);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+  }
+  .medal-models li::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    flex-shrink: 0;
+  }
+  .medal-models li:last-child { border-bottom: none; }
+  .medal-rows {
+    margin-top: 16px;
+    font-size: 22px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--teal-deep);
+  }
+  .medal-rows-label {
+    font-size: 11px;
+    color: var(--text-light);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  /* ── ERROR MATRIX ── */
+  .error-matrix {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .error-card {
+    border: 1.5px solid;
+    border-radius: 14px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .error-card::after {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+  .error-card.transient { border-color: var(--teal-light); background: var(--teal-frost); }
+  .error-card.transient::after { background: var(--teal-deep); }
+  .error-card.warn-card { border-color: #F0D98C; background: #FFFDF0; }
+  .error-card.warn-card::after { background: var(--gold); }
+  .error-card.error-card-red { border-color: #F5B8B4; background: #FEF8F8; }
+  .error-card.error-card-red::after { background: var(--danger); }
+  .error-card.critical { border-color: var(--teal-deep); background: var(--teal-frost); }
+  .error-card.critical::after { background: var(--teal-deep); }
+  .error-type {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .error-type.transient { color: var(--teal-mid); }
+  .error-type.warn-t    { color: var(--warn); }
+  .error-type.error-t   { color: var(--danger); }
+  .error-type.critical-t { color: var(--teal-deep); }
+  .error-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+  .error-desc {
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.55;
+    font-weight: 300;
+    margin-bottom: 14px;
+  }
+  .error-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    width: fit-content;
+  }
+  .action-retry   { background: var(--teal-pale); color: var(--teal-deep); }
+  .action-fix     { background: #EDFAF4; color: var(--success); }
+  .action-alert   { background: #FEF0EF; color: var(--danger); }
+  .action-halt    { background: var(--teal-deep); color: white; }
+
+  /* ── SUMMARY STRIP ── */
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .summary-cell {
+    background: var(--white);
+    border: 1px solid var(--teal-pale);
+    border-radius: 14px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s;
+  }
+  .summary-cell:hover {
+    border-color: var(--teal-bright);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .summary-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--teal-deep);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .summary-num.green { color: var(--success); }
+  .summary-num.warn  { color: var(--warn); }
+  .summary-label {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--teal-deep);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 28px 48px;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    margin-top: 64px;
+  }
+  .footer strong { color: rgba(255,255,255,0.9); }
+
+  /* ── PULSE ANIMATION ON NODES ── */
+  .pulse-ring {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%; height: 100%;
+    border-radius: inherit;
+    border: 2px solid var(--teal-bright);
+    animation: pulseRing 2.5s infinite;
+    pointer-events: none;
+  }
+  @keyframes pulseRing {
+    0%   { opacity: 0.5; transform: translate(-50%,-50%) scale(1); }
+    100% { opacity: 0;   transform: translate(-50%,-50%) scale(1.15); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .main { padding: 24px; }
+    .hero { padding: 48px 24px; }
+    .nav-tabs { padding: 0 24px; overflow-x: auto; }
+    .header { padding: 0 24px; }
+    .medallion-row { grid-template-columns: 1fr; }
+    .medal-layer.bronze, .medal-layer.silver { border-right: none; border-bottom: 1px solid var(--teal-pale); }
+    .summary-strip { grid-template-columns: repeat(3, 1fr); }
+    .error-matrix { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    .stat-divider { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-mark">B</div>
+    <div>
+      <div class="logo-text">BBH Capital Partners</div>
+      <div class="logo-sub">Strategic Wealth Platform</div>
+    </div>
+  </div>
+  <div class="header-badge">SWP Migration — Demo Walkthrough</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">SEI → BBH Accounting Transformation</div>
+  <h1 class="hero-title">Intelligent Data Pipeline with Enterprise-Grade Resilience</h1>
+  <p class="hero-sub">An end-to-end view of how the SWP platform ingests, validates, corrects, and transforms SEI accounting data — with automated error recovery and full audit transparency.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Medallion Layers</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Error Scenarios</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Automated DAGs</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Audit Coverage</div>
+    </div>
+  </div>
+</section>
+
+<!-- NAV TABS -->
+<nav class="nav-tabs">
+  <div class="tab active" onclick="switchTab('overview')">
+    <span class="tab-num">0</span>Architecture Overview
+  </div>
+  <div class="tab" onclick="switchTab('pipeline')">
+    <span class="tab-num">1</span>API Extract &amp; Transform
+  </div>
+  <div class="tab" onclick="switchTab('errors')">
+    <span class="tab-num">2</span>Error Handling
+  </div>
+  <div class="tab" onclick="switchTab('late')">
+    <span class="tab-num">A</span>Late File Arrival
+  </div>
+  <div class="tab" onclick="switchTab('backfill')">
+    <span class="tab-num">B</span>Backfill
+  </div>
+  <div class="tab" onclick="switchTab('correction')">
+    <span class="tab-num">C</span>Bad Data Correction
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PANEL 0: OVERVIEW -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="panel-overview" class="scenario-panel active">
+    <div class="section-header">
+      <div class="section-eyebrow">Architecture Overview</div>
+      <h2 class="section-title">How the SWP Pipeline Works</h2>
+      <p class="section-desc">The platform connects to SEI's accounting API, validates data quality, applies business transformation rules through a three-layer medallion architecture, and delivers clean data to BBH's reporting layer — with full error recovery at every step.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card teal">
+        <div class="card-icon teal">🏛️</div>
+        <div class="card-title">SEI Mock API</div>
+        <div class="card-desc">Simulates the real SEI SWP accounting endpoints — accounts, transactions, NAV — with realistic data for ACC001, ACC002, and suspended ACC003.</div>
+      </div>
+      <div class="card gold">
+        <div class="card-icon gold">⚡</div>
+        <div class="card-title">Smart API Client</div>
+        <div class="card-desc">Every call is protected by exponential backoff, circuit breaker, and automatic error classification. The pipeline never crashes on a bad response.</div>
+      </div>
+      <div class="card green">
+        <div class="card-icon green">🔄</div>
+        <div class="card-title">Airflow Orchestration</div>
+        <div class="card-desc">Two DAGs orchestrate the full workflow — one for daily API extraction and one for file-based feeds including late arrivals and corrections.</div>
+      </div>
+      <div class="card teal">
+        <div class="card-icon teal">🥇</div>
+        <div class="card-title">dbt Medallion</div>
+        <div class="card-desc">Bronze raw ingestion → Silver business rules → Gold portfolio performance. Each layer is incremental, tested, and targeted for re-run after corrections.</div>
+      </div>
+    </div>
+
+    <!-- OVERALL FLOW -->
+    <div class="flow-container">
+      <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:36px;letter-spacing:-0.3px;">End-to-End Data Flow</div>
+
+      <div class="flow-row" style="flex-wrap:wrap;gap:12px;align-items:stretch;">
+
+        <div class="flow-node source" style="flex-direction:column;align-items:flex-start;min-width:140px;">
+          <div class="node-icon teal">🏛️</div>
+          <div style="margin-top:10px;">
+            <div class="node-label">SEI SWP API</div>
+            <div class="node-sub">Accounts · Transactions · NAV</div>
+          </div>
+        </div>
+
+        <div class="arrow"><div class="arrow-line animated"></div><div class="arrow-head"></div></div>
+
+        <div class="flow-node process" style="flex-direction:column;align-items:flex-start;min-width:140px;">
+          <div class="node-icon teal">🛡️</div>
+          <div style="margin-top:10px;">
+            <div class="node-label">API Client</div>
+            <div class="node-sub">Retry · Circuit Breaker · Auth</div>
+          </div>
+        </div>
+
+        <div class="arrow"><div class="arrow-line animated"></div><div class="arrow-head"></div></div>
+
+        <div class="flow-node process" style="flex-direction:column;align-items:flex-start;min-width:140px;">
+          <div class="node-icon gold">✅</div>
+          <div style="margin-top:10px;">
+            <div class="node-label">Validation Gate</div>
+            <div class="node-sub">Data Quality · Compliance · Schema</div>
+          </div>
+        </div>
+
+        <div class="arrow"><div class="arrow-line animated"></div><div class="arrow-head"></div></div>
+
+        <div class="flow-node dbt" style="flex-direction:column;align-items:flex-start;min-width:140px;position:relative;">
+          <div class="pulse-ring" style="border-radius:12px;"></div>
+          <div class="node-icon light">🥇</div>
+          <div style="margin-top:10px;">
+            <div class="node-label">dbt Medallion</div>
+            <div class="node-sub">Bronze → Silver → Gold</div>
+          </div>
+        </div>
+
+        <div class="arrow"><div class="arrow-line animated"></div><div class="arrow-head"></div></div>
+
+        <div class="flow-node success" style="flex-direction:column;align-items:flex-start;min-width:140px;">
+          <div class="node-icon green">📊</div>
+          <div style="margin-top:10px;">
+            <div class="node-label">BBH Custom View</div>
+            <div class="node-sub">Portfolio · Journal · Reporting</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ERROR BRANCH -->
+      <div style="margin-top:32px;padding-top:28px;border-top:1px dashed var(--teal-pale);">
+        <div style="font-size:12px;font-weight:600;color:var(--text-light);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:16px;">Error Recovery Paths</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:8px;background:var(--teal-frost);border:1px solid var(--teal-pale);border-radius:10px;padding:10px 16px;">
+            <span style="font-size:16px;">🔄</span>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--teal-deep);">Auto-Retry</div>
+              <div style="font-size:11px;color:var(--text-light);">Transient 429 / 5xx</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:#EDFAF4;border:1px solid #8ED5B8;border-radius:10px;padding:10px 16px;">
+            <span style="font-size:16px;">🔧</span>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--success);">Auto-Fix</div>
+              <div style="font-size:11px;color:var(--text-light);">Data quality warnings</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:#FFF5E6;border:1px solid #F0D98C;border-radius:10px;padding:10px 16px;">
+            <span style="font-size:16px;">⏭️</span>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--warn);">Skip &amp; Continue</div>
+              <div style="font-size:11px;color:var(--text-light);">Non-critical account errors</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:#FEF0EF;border:1px solid #F5B8B4;border-radius:10px;padding:10px 16px;">
+            <span style="font-size:16px;">🚨</span>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--danger);">Alert &amp; Escalate</div>
+              <div style="font-size:11px;color:var(--text-light);">Compliance / material errors</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:var(--teal-deep);border:1px solid var(--teal-deep);border-radius:10px;padding:10px 16px;">
+            <span style="font-size:16px;">🛑</span>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:white;">Halt Pipeline</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.6);">Critical schema failures</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUMMARY NUMBERS -->
+    <div class="summary-strip">
+      <div class="summary-cell">
+        <div class="summary-num">3</div>
+        <div class="summary-label">Accounts Processed</div>
+      </div>
+      <div class="summary-cell">
+        <div class="summary-num green">12</div>
+        <div class="summary-label">Transactions Settled</div>
+      </div>
+      <div class="summary-cell">
+        <div class="summary-num warn">3</div>
+        <div class="summary-label">Errors Handled</div>
+      </div>
+      <div class="summary-cell">
+        <div class="summary-num">2</div>
+        <div class="summary-label">Auto-Fixed</div>
+      </div>
+      <div class="summary-cell">
+        <div class="summary-num">100%</div>
+        <div class="summary-label">Audit Coverage</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PANEL 1: PIPELINE -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="panel-pipeline" class="scenario-panel">
+    <div class="section-header">
+      <div class="section-eyebrow">Scenario 1 — Daily Transformation</div>
+      <h2 class="section-title">API Extract → Medallion Transform</h2>
+      <p class="section-desc">Every business day, the pipeline fetches account data, transactions, and NAV from SEI, validates the complete dataset, then runs three layers of dbt transformation to produce the BBH Custom View in Snowflake.</p>
+    </div>
+
+    <!-- AIRFLOW DAG FLOW -->
+    <div class="flow-container" style="margin-bottom:24px;">
+      <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:8px;">Airflow DAG: sei_accounting_transform</div>
+      <div style="font-size:12px;color:var(--text-light);margin-bottom:32px;">Schedule: Mon–Fri 06:00 UTC &nbsp;·&nbsp; Max active runs: 1 &nbsp;·&nbsp; Airflow 3.2.1</div>
+
+      <!-- START NODE -->
+      <div style="display:flex;justify-content:center;margin-bottom:4px;">
+        <div class="flow-node source" style="min-width:80px;justify-content:center;">
+          <div class="node-icon teal">▶</div>
+          <div class="node-label" style="font-size:11px;">START</div>
+        </div>
+      </div>
+      <div class="v-arrow animated" style="margin:0 auto;"></div>
+
+      <!-- PARALLEL FETCH ROW -->
+      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:4px;">
+        <div class="flow-node source" style="flex:1;max-width:200px;flex-direction:column;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="node-icon teal">🏛️</div>
+            <div>
+              <div class="node-label">fetch_accounts</div>
+              <div class="node-sub">GET /v1/accounts</div>
+            </div>
+          </div>
+        </div>
+        <div class="flow-node source" style="flex:1;max-width:200px;flex-direction:column;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="node-icon teal">💸</div>
+            <div>
+              <div class="node-label">fetch_transactions</div>
+              <div class="node-sub">GET /v1/accounts/{id}/transactions</div>
+            </div>
+          </div>
+        </div>
+        <div class="flow-node source" style="flex:1;max-width:200px;flex-direction:column;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="node-icon teal">📊</div>
+            <div>
+              <div class="node-label">fetch_nav</div>
+              <div class="node-sub">GET /v1/accounts/{id}/nav</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;">
+        <div class="v-arrow animated"></div>
+      </div>
+
+      <!-- VALIDATE -->
+      <div style="display:flex;justify-content:center;margin-bottom:4px;">
+        <div class="flow-node process" style="min-width:260px;justify-content:center;">
+          <div class="node-icon gold">🔍</div>
+          <div>
+            <div class="node-label">validate_data</div>
+            <div class="node-sub">POST /v1/pipeline/validate — classify all issues</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;">
+        <div class="v-arrow animated"></div>
+      </div>
+
+      <!-- BRANCH -->
+      <div style="display:flex;justify-content:center;margin-bottom:16px;">
+        <div class="flow-node decision" style="justify-content:center;min-width:220px;">
+          <div class="node-icon gold">⚖️</div>
+          <div>
+            <div class="node-label">branch_on_validation</div>
+            <div class="node-sub">Any CRITICAL errors?</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TWO BRANCHES -->
+      <div class="branch-container">
+        <div class="branch-path">
+          <div class="branch-label-pill pill-error">YES — Critical Error</div>
+          <div class="flow-node error" style="width:100%;">
+            <div class="node-icon red">🛑</div>
+            <div>
+              <div class="node-label">halt_pipeline</div>
+              <div class="node-sub">AirflowFailException + alert</div>
+            </div>
+          </div>
+        </div>
+        <div class="branch-path">
+          <div class="branch-label-pill pill-success">NO — Proceed</div>
+          <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
+            <div class="flow-node dbt">
+              <div class="node-icon light">🥉</div>
+              <div>
+                <div class="node-label">dbt_run_bronze</div>
+                <div class="node-sub">Raw ingestion — 3 models</div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-start;padding-left:16px;"><div class="v-arrow"></div></div>
+            <div class="flow-node dbt">
+              <div class="node-icon teal" style="background:var(--slate);">🥈</div>
+              <div>
+                <div class="node-label">dbt_run_silver</div>
+                <div class="node-sub">Cleanse &amp; conform — 4 models</div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-start;padding-left:16px;"><div class="v-arrow"></div></div>
+            <div class="flow-node dbt">
+              <div class="node-icon gold">🥇</div>
+              <div>
+                <div class="node-label">dbt_run_gold</div>
+                <div class="node-sub">Portfolio performance — 3 models</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDALLION DETAIL -->
+    <div class="medallion-row">
+      <div class="medal-layer bronze">
+        <div class="medal-badge bronze">🥉 Bronze</div>
+        <div class="medal-title">Raw Ingestion</div>
+        <ul class="medal-models">
+          <li>bronze_sei_transactions</li>
+          <li>bronze_sei_nav</li>
+          <li>bronze_sei_accounts</li>
+        </ul>
+        <div class="medal-rows">16</div>
+        <div class="medal-rows-label">rows ingested · zero transformation</div>
+      </div>
+      <div class="medal-layer silver">
+        <div class="medal-badge silver">🥈 Silver</div>
+        <div class="medal-title">Cleanse &amp; Conform</div>
+        <ul class="medal-models">
+          <li>silver_transactions_conformed</li>
+          <li>silver_account_dim_scd2</li>
+          <li>silver_security_master</li>
+          <li>silver_nav_history</li>
+        </ul>
+        <div class="medal-rows">12</div>
+        <div class="medal-rows-label">settled rows · 4 excluded · FAILED/BLOCKED</div>
+      </div>
+      <div class="medal-layer gold">
+        <div class="medal-badge gold">🥇 Gold</div>
+        <div class="medal-title">BBH Custom View</div>
+        <ul class="medal-models">
+          <li>gold_portfolio_performance</li>
+          <li>gold_accounting_journal</li>
+          <li>gold_sei_bbh_custom_view</li>
+        </ul>
+        <div class="medal-rows">2</div>
+        <div class="medal-rows-label">active accounts · ACC003 excluded (suspended)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PANEL 2: ERROR HANDLING -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="panel-errors" class="scenario-panel">
+    <div class="section-header">
+      <div class="section-eyebrow">Scenario 2 — Error Resilience</div>
+      <h2 class="section-title">Five Error Scenarios, Five Smart Responses</h2>
+      <p class="section-desc">Every error is classified by severity and category. The pipeline decides automatically whether to retry, auto-fix, skip, escalate, or halt — without human intervention for the first three categories.</p>
+    </div>
+
+    <div class="error-matrix">
+
+      <div class="error-card transient">
+        <div class="error-type transient">Transient · Infrastructure</div>
+        <div class="error-name">Rate Limit (429)</div>
+        <div class="error-desc">SEI API returns HTTP 429 on the 3rd consecutive call to ACC001 transactions. The client detects the Retry-After header and applies exponential backoff with jitter. Circuit breaker records the failure.</div>
+        <div class="error-action action-retry">🔄 Auto-Retry with Backoff · 4 attempts · max 30s</div>
+      </div>
+
+      <div class="error-card warn-card">
+        <div class="error-type warn-t">Warning · Data Quality</div>
+        <div class="error-name">Price Stale</div>
+        <div class="error-desc">ACC002 TX20003 has a stale security price. The pipeline calls the SEI error catalog, confirms it is auto-fixable, then calls the fix endpoint which refreshes the price feed. Pipeline continues.</div>
+        <div class="error-action action-fix">🔧 Auto-Fix Applied · REFRESH_PRICE_FEED</div>
+      </div>
+
+      <div class="error-card error-card-red">
+        <div class="error-type error-t">Error · Compliance</div>
+        <div class="error-name">Account Suspended</div>
+        <div class="error-desc">ACC003 is suspended pending compliance review. The fix endpoint returns HTTP 409 — manual intervention required. Pipeline posts an alert to the ops team and skips ACC003. ACC001 and ACC002 complete normally.</div>
+        <div class="error-action action-alert">🚨 Alert Posted · Account Skipped · Others Continue</div>
+      </div>
+
+      <div class="error-card error-card-red">
+        <div class="error-type error-t">Error · Calculation</div>
+        <div class="error-name">NAV Calculation Failed</div>
+        <div class="error-desc">GET /v1/accounts/ACC003/nav returns HTTP 422 with a detailed error_detail block explaining which prices are missing. The pipeline captures this in XCom and excludes ACC003 from the gold layer.</div>
+        <div class="error-action action-alert">🚨 422 Captured · Excluded from Gold Layer</div>
+      </div>
+
+    </div>
+
+    <!-- CIRCUIT BREAKER DIAGRAM -->
+    <div class="flow-container">
+      <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:24px;">Circuit Breaker — Three States</div>
+      <div class="flow-row">
+        <div class="flow-node success" style="flex:1;flex-direction:column;text-align:center;align-items:center;">
+          <div style="font-size:28px;margin-bottom:8px;">🟢</div>
+          <div class="node-label">CLOSED</div>
+          <div class="node-sub">Normal operation · All calls pass through</div>
+        </div>
+        <div class="arrow" style="flex-direction:column;align-items:center;max-width:120px;gap:4px;">
+          <div style="font-size:10px;font-weight:600;color:var(--danger);letter-spacing:0.5px;white-space:nowrap;">3 failures</div>
+          <div style="display:flex;align-items:center;width:100%;"><div class="arrow-line" style="background:var(--danger);"></div><div class="arrow-head" style="border-left-color:var(--danger);"></div></div>
+        </div>
+        <div class="flow-node error" style="flex:1;flex-direction:column;text-align:center;align-items:center;">
+          <div style="font-size:28px;margin-bottom:8px;">🔴</div>
+          <div class="node-label">OPEN</div>
+          <div class="node-sub">Blocking all calls · Fail fast · 10s timeout</div>
+        </div>
+        <div class="arrow" style="flex-direction:column;align-items:center;max-width:120px;gap:4px;">
+          <div style="font-size:10px;font-weight:600;color:var(--warn);letter-spacing:0.5px;white-space:nowrap;">after 10s</div>
+          <div style="display:flex;align-items:center;width:100%;"><div class="arrow-line" style="background:var(--warn);"></div><div class="arrow-head" style="border-left-color:var(--warn);"></div></div>
+        </div>
+        <div class="flow-node warn" style="flex:1;flex-direction:column;text-align:center;align-items:center;">
+          <div style="font-size:28px;margin-bottom:8px;">🟡</div>
+          <div class="node-label">HALF-OPEN</div>
+          <div class="node-sub">Testing recovery · One probe call allowed</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PANEL A: LATE FILE -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="panel-late" class="scenario-panel">
+    <div class="section-header">
+      <div class="section-eyebrow">Scenario A — File Ingestion</div>
+      <h2 class="section-title">Late File Arrival &amp; SLA Management</h2>
+      <p class="section-desc">The SEI daily feed is expected by 08:00 UTC. If it doesn't arrive on time, the pipeline posts an SLA breach alert to the ops team and enters a 60-minute grace period — automatically resuming the moment the file lands, with no manual restart.</p>
+    </div>
+
+    <div class="flow-container" style="margin-bottom:24px;">
+      <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:24px;">DAG: sei_file_ingestion_with_backfill</div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">07:00 UTC</div>
+          <div class="timeline-content">
+            <div class="timeline-title">DAG starts — check_sla_status</div>
+            <div class="timeline-body">Checks current time against 08:00 SLA deadline. BranchPythonOperator evaluates: is file already late?</div>
+            <span class="timeline-tag tag-retry">Within SLA → wait_for_file</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot warn"></div>
+          <div class="timeline-time">08:01 UTC</div>
+          <div class="timeline-content">
+            <div class="timeline-title">SLA Breach Detected</div>
+            <div class="timeline-body">File not received. past_sla_alert task fires — POST /v1/alerts with feed name, deadline, mins late, and grace period window.</div>
+            <span class="timeline-tag tag-alert">🚨 Alert posted to ops team</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">08:01 – 09:00 UTC</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Grace Period — wait_for_file polling</div>
+            <div class="timeline-body">Pipeline polls the SEI file drop directory every few seconds. Execution timeout: 2 hours absolute max. No manual intervention needed.</div>
+            <span class="timeline-tag tag-retry">⏳ Polling SEI_FILE_DROP_DIR</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot success"></div>
+          <div class="timeline-time">08:47 UTC</div>
+          <div class="timeline-content">
+            <div class="timeline-title">File Lands — sei_daily_feed_20250515.csv</div>
+            <div class="timeline-body">wait_for_file detects the file and completes. Pipeline automatically resumes: parse_and_stage_file → branch_on_record_types.</div>
+            <span class="timeline-tag tag-auto">✅ Auto-resume — no restart required</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot success"></div>
+          <div class="timeline-time">08:49 UTC</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Feed parsed — 7 records, 3 types</div>
+            <div class="timeline-body">NORMAL (3), LATE_ADD (2), AMENDED_BY_CLIENT (2). Branch fans out to three parallel handlers based on record types present in the feed.</div>
+            <span class="timeline-tag tag-auto">🔀 Fan-out to parallel handlers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-grid" style="grid-template-columns:repeat(3,1fr);">
+      <div class="card teal">
+        <div class="card-icon teal">📁</div>
+        <div class="card-title">File Naming Convention</div>
+        <div class="card-desc" style="font-family:monospace;font-size:12px;background:var(--teal-frost);padding:10px;border-radius:8px;margin-top:8px;">sei_daily_feed_YYYYMMDD.csv</div>
+      </div>
+      <div class="card gold">
+        <div class="card-icon gold">⏰</div>
+        <div class="card-title">SLA Parameters</div>
+        <div class="card-desc">Expected: 08:00 UTC · Grace: 60 min · Hard timeout: 2 hours · Configurable via SEI_SLA_HOUR env var</div>
+      </div>
+      <div class="card green">
+        <div class="card-icon green">🔔</div>
+        <div class="card-title">Alert Contents</div>
+        <div class="card-desc">Feed name · Expected time · Minutes late · Grace period window · Auto-resume action description</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PANEL B: BACKFILL -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="panel-backfill" class="scenario-panel">
+    <div class="section-header">
+      <div class="section-eyebrow">Scenario B — Historical Recovery</div>
+      <h2 class="section-title">Late-Add Backfill — Idempotent Partition Insert</h2>
+      <p class="section-desc">When a feed contains LATE_ADD records — transactions omitted from an earlier feed — the pipeline inserts them into the correct historical date partition. Each insert is guarded by an existence check: if the record is already there, it's skipped silently. The dbt re-run is scoped to only the affected dates.</p>
+    </div>
+
+    <div class="flow-container" style="margin-bottom:24px;">
+      <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:24px;">Backfill Logic — Idempotent by Design</div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">Step 1</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Identify LATE_ADD records in feed</div>
+            <div class="timeline-body">parse_and_stage_file segments feed into NORMAL / LATE_ADD / AMENDED. Two late-add records found: TX10003B (May 3) and TX20005B (May 7).</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">Step 2</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Read original transaction date → target partition</div>
+            <div class="timeline-body">Late-add records carry their original tx_date field. TX10003B.tx_date = 2025-05-03 → partition May 3. TX20005B.tx_date = 2025-05-07 → partition May 7.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">Step 3</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Existence check — idempotent guard</div>
+            <div class="timeline-body">SELECT COUNT(*) FROM bronze WHERE tx_id = ? AND partition = ? · If result > 0: SKIP. If result = 0: INSERT. Ensures pipeline can be re-run safely with no duplicates.</div>
+            <span class="timeline-tag tag-retry">Idempotent — safe to re-run</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot success"></div>
+          <div class="timeline-time">Step 4</div>
+          <div class="timeline-content">
+            <div class="timeline-title">INSERT into historical partitions</div>
+            <div class="timeline-body">TX10003B → bronze partition 2025-05-03 · TX20005B → bronze partition 2025-05-07. Both inserted. Backfill log records INSERTED / SKIPPED for each record.</div>
+            <span class="timeline-tag tag-auto">✅ 2 inserted · 0 skipped</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot success"></div>
+          <div class="timeline-time">Step 5</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Targeted dbt remediation</div>
+            <div class="timeline-body">dbt re-run scoped to affected partitions only — not a full refresh. Var injection: --vars dates=["2025-05-03","2025-05-07"]. May 3 and May 7 gold totals recalculated.</div>
+            <span class="timeline-tag tag-auto">dbt run --vars '{"dates":["2025-05-03","2025-05-07"]}'</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BACKFILL RECORDS TABLE -->
+    <div class="flow-container">
+      <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:16px;">Late-Add Records — Processed</div>
+      <table class="scd2-table">
+        <thead>
+          <tr>
+            <th>TX ID</th>
+            <th>Account</th>
+            <th>Original Date</th>
+            <th>Feed Date</th>
+            <th>Type</th>
+            <th>Amount USD</th>
+            <th>Reason</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-new">
+            <td>TX10003B</td>
+            <td>ACC001</td>
+            <td>2025-05-03</td>
+            <td>2025-05-15</td>
+            <td>FEE</td>
+            <td>–$175.00</td>
+            <td>OMITTED_FROM_ORIGINAL_FEED</td>
+            <td><span class="badge badge-active">INSERTED</span></td>
+          </tr>
+          <tr class="row-new">
+            <td>TX20005B</td>
+            <td>ACC002</td>
+            <td>2025-05-07</td>
+            <td>2025-05-15</td>
+            <td>INT</td>
+            <td>$520.00</td>
+            <td>SYSTEM_ERROR_IN_ORIGINAL_RUN</td>
+            <td><span class="badge badge-active">INSERTED</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PANEL C: BAD DATA CORRECTION -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="panel-correction" class="scenario-panel">
+    <div class="section-header">
+      <div class="section-eyebrow">Scenario C — Data Integrity</div>
+      <h2 class="section-title">Bad Data Correction — SCD Type 2 + Audit Trail</h2>
+      <p class="section-desc">The client sends a corrective feed flagged AMENDED_BY_CLIENT. For each amended record, the pipeline expires the original bad row and inserts the corrected version — preserving the full history. Material changes above 1% of the original amount require ops sign-off before proceeding.</p>
+    </div>
+
+    <!-- FLOW -->
+    <div class="flow-container" style="margin-bottom:24px;">
+      <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:24px;">SCD Type 2 Correction Flow</div>
+
+      <div class="flow-row" style="flex-wrap:wrap;gap:12px;">
+        <div class="flow-node source" style="flex:1;min-width:130px;flex-direction:column;">
+          <div class="node-icon teal">📨</div>
+          <div style="margin-top:8px;">
+            <div class="node-label">Corrective Feed</div>
+            <div class="node-sub">AMENDED_BY_CLIENT records</div>
+          </div>
+        </div>
+        <div class="arrow"><div class="arrow-line animated"></div><div class="arrow-head"></div></div>
+        <div class="flow-node process" style="flex:1;min-width:130px;flex-direction:column;">
+          <div class="node-icon gold">🔍</div>
+          <div style="margin-top:8px;">
+            <div class="node-label">Fetch Manifest</div>
+            <div class="node-sub">GET /v1/feeds/corrections/{date}</div>
+          </div>
+        </div>
+        <div class="arrow"><div class="arrow-line animated"></div><div class="arrow-head"></div></div>
+        <div class="flow-node warn" style="flex:1;min-width:130px;flex-direction:column;">
+          <div class="node-icon orange">📏</div>
+          <div style="margin-top:8px;">
+            <div class="node-label">Compute Delta %</div>
+            <div class="node-sub">Original vs Corrected amount</div>
+          </div>
+        </div>
+        <div class="arrow"><div class="arrow-line animated"></div><div class="arrow-head"></div></div>
+        <div class="flow-node process" style="flex:1;min-width:130px;flex-direction:column;">
+          <div class="node-icon teal">🗃️</div>
+          <div style="margin-top:8px;">
+            <div class="node-label">SCD2: Expire + Insert</div>
+            <div class="node-sub">is_current=False then INSERT new</div>
+          </div>
+        </div>
+        <div class="arrow"><div class="arrow-line animated"></div><div class="arrow-head"></div></div>
+        <div class="flow-node success" style="flex:1;min-width:130px;flex-direction:column;">
+          <div class="node-icon green">📋</div>
+          <div style="margin-top:8px;">
+            <div class="node-label">Audit Log</div>
+            <div class="node-sub">Append-only · Never delete</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MATERIAL BRANCH -->
+      <div style="margin-top:24px;padding-top:20px;border-top:1px dashed var(--teal-pale);">
+        <div style="font-size:12px;font-weight:600;color:var(--text-light);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px;">Delta % Decision Gate</div>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:200px;background:#FFF5E6;border:1.5px solid #F0D98C;border-radius:12px;padding:20px;">
+            <div style="font-size:11px;font-weight:700;color:var(--warn);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Delta &gt; 1% — Material</div>
+            <div style="font-size:13px;color:var(--text-mid);line-height:1.5;font-weight:300;">TX10003: $1,250 → $1,875 = <strong style="color:var(--danger);">50% delta</strong><br>Post MATERIAL_AMENDMENT alert.<br>Ops sign-off required before gold layer update.</div>
+          </div>
+          <div style="flex:1;min-width:200px;background:#EDFAF4;border:1.5px solid #8ED5B8;border-radius:12px;padding:20px;">
+            <div style="font-size:11px;font-weight:700;color:var(--success);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Delta ≤ 1% — Non-Material</div>
+            <div style="font-size:13px;color:var(--text-mid);line-height:1.5;font-weight:300;">TX20003: status FAILED → SETTLED<br>Amount unchanged. No alert needed.<br>SCD2 applied automatically, pipeline continues.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCD2 TABLE -->
+    <div class="flow-container" style="margin-bottom:24px;">
+      <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:6px;">SCD Type 2 — Before &amp; After</div>
+      <div style="font-size:13px;color:var(--text-light);margin-bottom:20px;">Expired rows are preserved forever — the bad data is never deleted, only flagged as inactive.</div>
+      <table class="scd2-table">
+        <thead>
+          <tr>
+            <th>TX ID</th>
+            <th>Amount USD</th>
+            <th>Status</th>
+            <th>Valid From</th>
+            <th>Valid To</th>
+            <th>Is Current</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-old">
+            <td>TX10003</td>
+            <td>$1,250.00</td>
+            <td>PENDING</td>
+            <td>2025-05-07</td>
+            <td>2025-05-16</td>
+            <td><span class="badge badge-expired">EXPIRED</span></td>
+            <td>Original bad data</td>
+          </tr>
+          <tr class="row-new">
+            <td>TX10003</td>
+            <td>$1,875.00</td>
+            <td>SETTLED</td>
+            <td>2025-05-16</td>
+            <td>9999-12-31</td>
+            <td><span class="badge badge-active">CURRENT</span></td>
+            <td>INCORRECT_DIVIDEND_AMOUNT</td>
+          </tr>
+          <tr class="row-old">
+            <td>TX20003</td>
+            <td>$39,800.00</td>
+            <td>FAILED</td>
+            <td>2025-05-12</td>
+            <td>2025-05-16</td>
+            <td><span class="badge badge-expired">EXPIRED</span></td>
+            <td>Original bad data</td>
+          </tr>
+          <tr class="row-new">
+            <td>TX20003</td>
+            <td>$39,800.00</td>
+            <td>SETTLED</td>
+            <td>2025-05-16</td>
+            <td>9999-12-31</td>
+            <td><span class="badge badge-active">CURRENT</span></td>
+            <td>PRICE_CORRECTED_BY_COUNTERPARTY</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- AUDIT TRAIL -->
+    <div class="flow-container">
+      <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:6px;">Immutable Audit Trail</div>
+      <div style="font-size:13px;color:var(--text-light);margin-bottom:20px;">Every correction, who authorized it, what changed, and when — append-only and queryable forever.</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot warn"></div>
+          <div class="timeline-time">AUD-001 · 2025-05-16 · TX10003</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Dividend Correction — ACC001</div>
+            <div class="timeline-body">amount_usd: $1,250.00 → $1,875.00 &nbsp;·&nbsp; status: PENDING → SETTLED &nbsp;·&nbsp; Delta: 50%</div>
+            <span class="timeline-tag tag-alert">Authorized: BBH_OPS_LEAD &nbsp;·&nbsp; Material: Yes &nbsp;·&nbsp; Ops sign-off obtained</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot success"></div>
+          <div class="timeline-time">AUD-002 · 2025-05-16 · TX20003</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Status Correction — ACC002</div>
+            <div class="timeline-body">status: FAILED → SETTLED &nbsp;·&nbsp; Amount unchanged &nbsp;·&nbsp; Delta: 0%</div>
+            <span class="timeline-tag tag-auto">Authorized: BBH_OPS_LEAD &nbsp;·&nbsp; Material: No &nbsp;·&nbsp; Auto-processed</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot success"></div>
+          <div class="timeline-time">AUD-003 · 2025-05-16 · TX10003B</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Late-Add Backfill — ACC001 · May 3</div>
+            <div class="timeline-body">FEE transaction –$175.00 inserted into partition 2025-05-03</div>
+            <span class="timeline-tag tag-audit">Authorized: SEI_OPS &nbsp;·&nbsp; Type: LATE_ADD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <strong>BBH Capital Partners</strong> &nbsp;·&nbsp; Strategic Wealth Platform Migration &nbsp;·&nbsp;
+  Airflow 3.2.1 &nbsp;·&nbsp; dbt Medallion &nbsp;·&nbsp; SEI SWP API &nbsp;·&nbsp;
+  ODH OpenShift &nbsp;·&nbsp; <strong>Confidential — Internal Use Only</strong>
+</footer>
+
+<script>
+  function switchTab(id) {
+    // Deactivate all tabs and panels
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.scenario-panel').forEach(p => p.classList.remove('active'));
+
+    // Activate selected
+    document.getElementById('panel-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+
+    // Scroll to top of main
+    document.querySelector('.main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Auto-cycle hero stats counter animation
+  document.querySelectorAll('.stat-num').forEach(el => {
+    const target = el.textContent.replace('%','');
+    if (!isNaN(target)) {
+      let current = 0;
+      const end = parseInt(target);
+      const suffix = el.textContent.includes('%') ? '%' : '';
+      const step = Math.ceil(end / 30);
+      const timer = setInterval(() => {
+        current = Math.min(current + step, end);
+        el.textContent = current + suffix;
+        if (current >= end) clearInterval(timer);
+      }, 40);
+    }
+  });
+</script>
+</body>
+</html>
